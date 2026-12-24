@@ -1,10 +1,9 @@
 version: "2"
 
-# This file is shared by every Go repository of the EVCore OCPI engine,
-# and follows the one of the OCPP engine and its libraries. Only the module lists under depguard and
-# wrapcheck, the exhaustruct type list and the exclusions for the layout of
-# each repository differ between the copies. Lines marked "TEMPLATE" are the
-# ones a repository fills in.
+# This file is shared by every Go repository of the EVCore OCPI engine, and
+# follows the one of the OCPP engine and its libraries. Only the module lists
+# under depguard and wrapcheck, the exhaustruct type list and the exclusions
+# for the layout of each repository differ between the copies.
 
 formatters:
   enable:
