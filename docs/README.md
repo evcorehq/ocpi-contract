@@ -5,6 +5,7 @@ This folder holds the documents that do not fit in godoc.
 | Path | What it holds |
 | --- | --- |
 | [adr/](adr/README.md) | Architecture decision records: one file per decision |
+| [plans/](plans/m1-module-contract.md) | The plan of each milestone that this repository leads |
 | [testing.md](testing.md) | The testing policy: the test levels, what a change owes, and the tests of this repository |
 
 ## Engine decisions
