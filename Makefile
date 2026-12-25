@@ -23,6 +23,8 @@ COVERFLOOR ?= go run github.com/evcorehq/testkit/cmd/coverfloor@$(TESTKIT_VERSIO
 TESTLEVELS ?= go run github.com/evcorehq/testkit/cmd/testlevels@$(TESTKIT_VERSION)
 # markdownlint-cli version for lint-md, the same as in CI.
 MARKDOWNLINT_VERSION ?= 0.45.0
+# Redocly CLI version for lint-openapi, the same as in CI.
+REDOCLY_VERSION ?= 2.99.0
 
 ##@ Helpers
 help: ## Display this help message, listing all available targets and their descriptions.
@@ -36,7 +38,7 @@ build: ## Compile every package, and every command under ./cmd into bin/.
 ##@ Testing (docs/testing.md)
 test: test-coverage test-fuzz test-e2e ## Every level but bench: the coverage run, the fuzzers, then end-to-end.
 
-check: lint test-unit test-functional test-integration test-scripts build ## Lint, unit, functional, integration and script tests, and build: what CI checks.
+check: lint lint-openapi test-unit test-functional test-integration test-scripts build ## Lint, unit, functional, integration and script tests, and build: what CI checks.
 
 test-unit: ## Unit tests only (*_test.go, -tags=unit). No Docker.
 	@echo -e "\n--- \033[1;32mUnit tests\033[0m ---"
@@ -128,6 +130,10 @@ lint-levels: ## Check that each test file belongs to one test level (docs/testin
 lint-md: ## Run markdownlint (MARKDOWNLINT_VERSION, needs npx) on every Markdown file. Fails on any finding.
 	@npx --yes markdownlint-cli@$(MARKDOWNLINT_VERSION) --config .markdownlint.json --ignore node_modules --ignore reports '**/*.md'
 
+lint-openapi: ## Validate openapi.json with Redocly CLI (REDOCLY_VERSION, needs npx). Fails on any error.
+	@if [ ! -f openapi.json ]; then echo "no openapi.json in this repository"; exit 0; fi; \
+	REDOCLY_TELEMETRY=off npx --yes @redocly/cli@$(REDOCLY_VERSION) lint --extends=spec openapi.json
+
 format: ## Format Go code to maintain consistent styling across the codebase.
 	@rg --files -g '*.go' | xargs gci write
 	@rg --files -g '*.go' | xargs gofumpt -l -w
@@ -142,4 +148,4 @@ pkgsite: ## Start a local pkgsite server to browse Go documentation interactivel
 	@nohup pkgsite -http=:8080 . > /dev/null 2>&1 &
 	@echo "pkgsite server started. Open http://localhost:8080/$(MODULE)"
 
-.PHONY: help build test check test-unit test-functional test-integration test-e2e test-race test-coverage test-coverage-html test-example test-fuzz test-bench test-scripts api-diff release-check lint lint-levels lint-md format pkgsite
+.PHONY: help build test check test-unit test-functional test-integration test-e2e test-race test-coverage test-coverage-html test-example test-fuzz test-bench test-scripts api-diff release-check lint lint-levels lint-md lint-openapi format pkgsite

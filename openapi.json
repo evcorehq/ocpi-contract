@@ -1,0 +1,282 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EVCore OCPI engine: module contract",
+    "version": "0.1.0",
+    "summary": "The contract between the OCPI engine and its modules.",
+    "description": "The Core API is under `paths`.\n\nFor an outgoing call, a module sends its OCPI request to `{gateway}/{module identifier}/{sender|receiver}/{rest of the path}`, with the headers `Evcore-Target-Country-Code` and `Evcore-Target-Party-Id`. The gateway adds the credentials token of the target party.",
+    "license": { "name": "MIT", "identifier": "MIT" }
+  },
+  "paths": {
+    "/v0/token-checks": {
+      "post": {
+        "operationId": "checkToken",
+        "summary": "Find who a credentials token belongs to",
+        "description": "Only the gateway may call this. It is a POST, so the token is not in a URL.",
+        "security": [{ "bearer": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/TokenCheck" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The token is known.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TokenCheckResult" } }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "default": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/v0/parties/{country_code}/{party_id}": {
+      "get": {
+        "operationId": "getParty",
+        "summary": "Get a party",
+        "description": "The gateway and the modules may call this.",
+        "security": [{ "bearer": [] }],
+        "parameters": [
+          { "$ref": "#/components/parameters/CountryCode" },
+          { "$ref": "#/components/parameters/PartyId" }
+        ],
+        "responses": {
+          "200": {
+            "description": "The party.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Party" } }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "default": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/v0/parties/{country_code}/{party_id}/endpoints/{identifier}/{role}": {
+      "get": {
+        "operationId": "getEndpoint",
+        "summary": "Get an endpoint of a party, with its credentials token",
+        "description": "Only the gateway may call this, because the answer holds a credentials token. The answer is 404 when the party has no such endpoint.",
+        "security": [{ "bearer": [] }],
+        "parameters": [
+          { "$ref": "#/components/parameters/CountryCode" },
+          { "$ref": "#/components/parameters/PartyId" },
+          { "$ref": "#/components/parameters/Identifier" },
+          { "$ref": "#/components/parameters/InterfaceRole" }
+        ],
+        "responses": {
+          "200": {
+            "description": "The endpoint.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Endpoint" } }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "404": { "$ref": "#/components/responses/NotFound" },
+          "default": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "One token for the gateway, and one that all modules share. The core knows its caller by the token."
+      }
+    },
+    "parameters": {
+      "CountryCode": {
+        "name": "country_code",
+        "in": "path",
+        "required": true,
+        "schema": { "$ref": "#/components/schemas/CountryCode" }
+      },
+      "PartyId": {
+        "name": "party_id",
+        "in": "path",
+        "required": true,
+        "schema": { "$ref": "#/components/schemas/PartyId" }
+      },
+      "Identifier": {
+        "name": "identifier",
+        "in": "path",
+        "required": true,
+        "description": "The OCPI ModuleID.",
+        "schema": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "example": "locations"
+      },
+      "InterfaceRole": {
+        "name": "role",
+        "in": "path",
+        "required": true,
+        "description": "The interface of the module.",
+        "schema": { "type": "string", "enum": ["SENDER", "RECEIVER"] }
+      },
+      "PartyCountryCodeHeader": {
+        "name": "Evcore-Party-Country-Code",
+        "in": "header",
+        "required": true,
+        "description": "The country code of the calling party.",
+        "schema": { "$ref": "#/components/schemas/CountryCode" }
+      },
+      "PartyIdHeader": {
+        "name": "Evcore-Party-Id",
+        "in": "header",
+        "required": true,
+        "description": "The party ID of the calling party.",
+        "schema": { "$ref": "#/components/schemas/PartyId" }
+      },
+      "PartyRoleHeader": {
+        "name": "Evcore-Party-Role",
+        "in": "header",
+        "required": true,
+        "description": "Every role of the calling party, sorted.",
+        "style": "simple",
+        "schema": { "$ref": "#/components/schemas/Roles" },
+        "example": ["CPO", "EMSP"]
+      },
+      "OcpiVersionHeader": {
+        "name": "Evcore-Ocpi-Version",
+        "in": "header",
+        "required": true,
+        "description": "The OCPI version of the connection.",
+        "schema": { "$ref": "#/components/schemas/OcpiVersion" }
+      },
+      "TargetCountryCodeHeader": {
+        "name": "Evcore-Target-Country-Code",
+        "in": "header",
+        "required": true,
+        "description": "The country code of the party that an outgoing call is for.",
+        "schema": { "$ref": "#/components/schemas/CountryCode" }
+      },
+      "TargetPartyIdHeader": {
+        "name": "Evcore-Target-Party-Id",
+        "in": "header",
+        "required": true,
+        "description": "The party ID of the party that an outgoing call is for.",
+        "schema": { "$ref": "#/components/schemas/PartyId" }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "The bearer token is missing or unknown.",
+        "content": {
+          "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+        }
+      },
+      "Forbidden": {
+        "description": "The caller may not use this operation.",
+        "content": {
+          "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+        }
+      },
+      "NotFound": {
+        "description": "The core does not know what was asked for.",
+        "content": {
+          "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+        }
+      },
+      "Error": {
+        "description": "Any other error.",
+        "content": {
+          "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } }
+        }
+      }
+    },
+    "schemas": {
+      "CountryCode": {
+        "type": "string",
+        "description": "ISO 3166 alpha-2, in upper case.",
+        "pattern": "^[A-Z]{2}$",
+        "examples": ["NL"]
+      },
+      "PartyId": {
+        "type": "string",
+        "description": "The ID of a party (ISO 15118), in upper case.",
+        "pattern": "^[A-Z0-9]{3}$",
+        "examples": ["TNM"]
+      },
+      "OcpiVersion": {
+        "type": "string",
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+        "examples": ["2.3.0"]
+      },
+      "Roles": {
+        "type": "array",
+        "description": "Roles of OCPI 2.3.0, sorted.",
+        "minItems": 1,
+        "uniqueItems": true,
+        "items": { "type": "string", "enum": ["CPO", "EMSP", "NAP", "NSP", "OTHER", "SCSP"] }
+      },
+      "Party": {
+        "type": "object",
+        "required": ["country_code", "party_id", "roles", "ocpi_version"],
+        "properties": {
+          "country_code": { "$ref": "#/components/schemas/CountryCode" },
+          "party_id": { "$ref": "#/components/schemas/PartyId" },
+          "roles": { "$ref": "#/components/schemas/Roles" },
+          "ocpi_version": { "$ref": "#/components/schemas/OcpiVersion" }
+        }
+      },
+      "TokenCheck": {
+        "type": "object",
+        "required": ["token"],
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "The credentials token, decoded from the `Authorization` header. It is a secret: never log it.",
+            "minLength": 1
+          }
+        }
+      },
+      "TokenCheckResult": {
+        "type": "object",
+        "required": ["registered", "ocpi_version", "parties"],
+        "properties": {
+          "registered": {
+            "type": "boolean",
+            "description": "False for `CREDENTIALS_TOKEN_A`. The gateway then allows only Versions and Credentials, and answers 401 for any other module."
+          },
+          "ocpi_version": { "$ref": "#/components/schemas/OcpiVersion" },
+          "parties": {
+            "type": "array",
+            "description": "The parties of the platform that the token belongs to.",
+            "items": { "$ref": "#/components/schemas/Party" }
+          }
+        }
+      },
+      "Endpoint": {
+        "type": "object",
+        "required": ["url", "token", "ocpi_version"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "token": {
+            "type": "string",
+            "description": "The credentials token to call the party with. It is a secret: never log it."
+          },
+          "ocpi_version": { "$ref": "#/components/schemas/OcpiVersion" }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "description": "An error of the Core API (RFC 9457). It never holds a credentials token.",
+        "properties": {
+          "type": { "type": "string", "format": "uri-reference" },
+          "title": { "type": "string" },
+          "status": { "type": "integer" },
+          "detail": { "type": "string" },
+          "instance": { "type": "string", "format": "uri-reference" }
+        }
+      }
+    }
+  }
+}

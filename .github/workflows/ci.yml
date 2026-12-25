@@ -241,6 +241,10 @@ jobs:
       - name: Lint Markdown
         run: make lint-md
 
+      # The Redocly CLI runs with npx too, at the version of the Makefile.
+      - name: Validate the OpenAPI document
+        run: make lint-openapi
+
   apidiff:
     name: API diff
     runs-on: ubuntu-latest
