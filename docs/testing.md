@@ -221,8 +221,10 @@ the same commands. Run `make check` before pushing.
 ## This repository
 
 - Category: shared platform code. Coverage floor: 90%; `cmd/*` 50%.
-- Levels: unit and functional tests. The functional tests hold `openapi.json`
-  equal to the Go code, and run the conformance kit against a stub module.
+- Levels: unit, functional and end-to-end tests. The functional tests hold
+  `openapi.json` equal to the Go code, and run the conformance kit against a
+  stub module. The end-to-end test runs the command against that module on a
+  real port, without Docker.
 - Fuzz targets: `FuzzParsePartyHeaders`, `FuzzParseConfig` and
   `FuzzEnvelope`.
 - Named hot paths: none. The kit runs in tests, not in the request path.
