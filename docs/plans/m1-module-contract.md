@@ -1,6 +1,6 @@
 # M1 plan: module contract v0
 
-- Status: Proposal
+- Status: Accepted
 - Date: 2026-12-24
 
 **Goal:** publish version 0 of the contract between the engine and its
@@ -18,19 +18,19 @@ about how a module is built.
 [ocpi-core](https://github.com/evcorehq/ocpi-core/tree/main/docs/adr) and
 [OCPI 2.3.0 Edition 2](https://github.com/ocpi/ocpi/tree/v2.3.0-ed2).
 
-## Decisions to confirm
+## Decisions
 
-M1 freezes the names below. A change after M1 breaks every module, so confirm
-them before task 1 is merged.
+The maintainer confirmed these on 2026-12-25. M1 freezes the names below: a
+change after M1 breaks every module.
 
-| # | Question | Proposal | Reason |
+| # | Question | Decision | Reason |
 | --- | --- | --- | --- |
 | P1 | The prefix of the party headers | `Evcore-` | One prefix, so the gateway can drop every incoming header that starts with it. No `X-`, which RFC 6648 advises against |
 | P2 | A party with more than one role | `Evcore-Party-Role` holds every role of the calling party, sorted, separated by commas | OCPI does not say in which role a party sends a request |
 | P3 | The format of the module configuration | One text line per module interface | It needs no parser from outside the standard library |
 | P4 | How a module names the target of an outgoing call | Two target headers, and the module and interface in the path | The module never needs the URL or the token of the other party |
 | P5 | Errors of the Core API | `application/problem+json` (RFC 9457) | The Core API is not an OCPI interface, so it does not use the OCPI response format |
-| P6 | How the core knows its caller | Confirmed 2026-12-25: one bearer token, the same for the gateway and every module | One value to set and to rotate. The core cannot tell a module from the gateway (see part 2) |
+| P6 | How the core knows its caller | One bearer token, the same for the gateway and every module | One value to set and to rotate. The core cannot tell a module from the gateway (see part 2) |
 
 ## Global constraints
 
