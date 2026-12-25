@@ -15,3 +15,8 @@ with the section names of Conventional Changelog. The project follows
 - Adopt the testing policy in [docs/testing.md](docs/testing.md): four test
   levels, set by file name and build constraint, and a coverage floor per
   package. CI checks both.
+
+### Documentation
+
+- Add the plan of milestone M1, the module contract, in
+  [docs/plans](docs/plans/m1-module-contract.md).
