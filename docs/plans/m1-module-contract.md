@@ -28,9 +28,9 @@ them before task 1 is merged.
 | P1 | The prefix of the party headers | `Evcore-` | One prefix, so the gateway can drop every incoming header that starts with it. No `X-`, which RFC 6648 advises against |
 | P2 | A party with more than one role | `Evcore-Party-Role` holds every role of the calling party, sorted, separated by commas | OCPI does not say in which role a party sends a request |
 | P3 | The format of the module configuration | One text line per module interface | It needs no parser from outside the standard library |
-| P4 | How a module names the target of an outgoing call | Two target headers, and the module and interface in the path | The module never learns the URL or the token of the other party |
+| P4 | How a module names the target of an outgoing call | Two target headers, and the module and interface in the path | The module never needs the URL or the token of the other party |
 | P5 | Errors of the Core API | `application/problem+json` (RFC 9457) | The Core API is not an OCPI interface, so it does not use the OCPI response format |
-| P6 | How the core knows its caller | A bearer secret, one for the gateway and one for the modules | Only the gateway may read tokens (ADR 0004) |
+| P6 | How the core knows its caller | Confirmed 2026-12-25: one bearer token, the same for the gateway and every module | One value to set and to rotate. The core cannot tell a module from the gateway (see part 2) |
 
 ## Global constraints
 
@@ -72,7 +72,7 @@ For an outgoing call, a module sends the request to
 
 ### Part 2: Core API
 
-| Operation | Caller | Answer |
+| Operation | Meant for | Answer |
 | --- | --- | --- |
 | `POST /v0/token-checks` with `{"token": "..."}` | Gateway | 200 with `registered`, `ocpi_version` and `parties`; 404 for an unknown token |
 | `GET /v0/parties/{country_code}/{party_id}` | Gateway, modules | 200 with the party; 404 |
@@ -83,8 +83,11 @@ For an outgoing call, a module sends the request to
   Versions and Credentials, and answers 401 for any other module (OCPI 2.3.0,
   "Authorization header").
 - A party is `country_code`, `party_id`, `roles` and `ocpi_version`.
-- Every operation answers 401 without a valid secret, and 403 when the secret
-  is not the one of an allowed caller.
+- Every operation needs `Authorization: Bearer {token}`, with the one token of
+  the Core API. Without it, or with another value, the answer is 401.
+- The core does not know which caller sends the request, so "meant for" is a
+  rule for the authors of modules, not a check. A module that holds the token
+  can read the credentials token of any party.
 
 ### Part 3: module configuration
 
@@ -228,7 +231,7 @@ func (m ModuleInterface) String() string // the line, one space between fields
 - [ ] `TestOpenAPI_NamesTheHeaders`: the names under `components.parameters`
   with `"in": "header"` are exactly the six `Evcore-` constants of task 1.
 - [ ] `TestOpenAPI_Operations`: the document has exactly the three operations of
-  part 2, and each one has a 401 and a 403 answer.
+  part 2, and each one has a 401 answer and the bearer security scheme.
 - [ ] Write the document: the three operations under `paths`; the request that
   a module receives under `webhooks`, with the party headers as required
   parameters; the configuration line as a schema with its pattern.

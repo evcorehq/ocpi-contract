@@ -20,3 +20,5 @@ with the section names of Conventional Changelog. The project follows
 
 - Add the plan of milestone M1, the module contract, in
   [docs/plans](docs/plans/m1-module-contract.md).
+- Change the M1 plan: one bearer token protects the Core API, for the gateway
+  and the modules (P6).
