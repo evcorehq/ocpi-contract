@@ -22,9 +22,9 @@ The contract has three parts: the headers that the gateway adds to a request
 before it reaches a module, the Core API that a module may call, and the
 configuration line that registers a module.
 
-The contract comes with milestone M1. The headers and the module
-configuration are done; the [plan](docs/plans/m1-module-contract.md) lists the
-rest.
+The contract comes with milestone M1. The document is
+[openapi.json](openapi.json); `OpenAPI` returns it in Go. The conformance kit
+comes next, as the [plan](docs/plans/m1-module-contract.md) says.
 
 | It does | It never does, and where that lives |
 | --- | --- |

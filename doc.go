@@ -10,6 +10,9 @@
 // The gateway and the core find the modules in a configuration of one line
 // per module interface, which [ParseConfig] reads.
 //
-// The other parts of the contract come with milestone M1. The plan is in
+// [OpenAPI] returns the contract as an OpenAPI document. It also describes the
+// Core API, which the core serves to the gateway and the modules.
+//
+// The conformance kit comes with milestone M1. The plan is in
 // docs/plans.
 package ocpicontract

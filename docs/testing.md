@@ -221,8 +221,8 @@ the same commands. Run `make check` before pushing.
 ## This repository
 
 - Category: shared platform code. Coverage floor: 90%; `cmd/*` 50%.
-- Levels: unit tests only so far. The conformance kit brings functional tests
-  in M1.
+- Levels: unit and functional tests. The functional tests hold `openapi.json`
+  equal to the Go code.
 - Fuzz targets: `FuzzParsePartyHeaders` and `FuzzParseConfig`.
 - Named hot paths: none. The kit runs in tests, not in the request path.
 - Database: none, so no `testdb` and no obligations registry.

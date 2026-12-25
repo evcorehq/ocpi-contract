@@ -45,8 +45,9 @@ reading the spec.
 - For `make lint`: [golangci-lint](https://golangci-lint.run/) v2.15.0, the
   version CI pins. It runs staticcheck, so staticcheck needs no install of
   its own.
-- For `make lint-md`: [Node.js](https://nodejs.org/), for `npx`. The target
-  runs markdownlint-cli at the version that CI pins.
+- For `make lint-md` and `make lint-openapi`: [Node.js](https://nodejs.org/),
+  for `npx`. The targets run markdownlint-cli and the Redocly CLI at the
+  versions that CI pins.
 - For `make format`: [gci](https://github.com/daixiang0/gci),
   [gofumpt](https://github.com/mvdan/gofumpt),
   [golines](https://github.com/segmentio/golines) and
@@ -81,6 +82,7 @@ The `Makefile` is the same in every Go repository of the OCPI engine.
 | `make lint` | golangci-lint, go vet (also with `GOARCH=386`) and the test-levels check. It fails on any finding |
 | `make lint-levels` | The test-levels check alone (docs/testing.md section 4) |
 | `make lint-md` | markdownlint on every Markdown file. It fails on any finding |
+| `make lint-openapi` | The Redocly CLI on `openapi.json`. It fails on any error |
 | `make format` | Format the code |
 | `make api-diff` | Exported API changes compared with `origin/main` |
 | `make release-check` | Exported API changes since the latest release, and the suggested next version |
