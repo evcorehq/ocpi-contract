@@ -13,6 +13,5 @@
 // [OpenAPI] returns the contract as an OpenAPI document. It also describes the
 // Core API, which the core serves to the gateway and the modules.
 //
-// The conformance kit comes with milestone M1. The plan is in
-// docs/plans.
+// The package conformance checks a module, by its URL, against the contract.
 package ocpicontract

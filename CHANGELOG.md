@@ -21,6 +21,8 @@ with the section names of Conventional Changelog. The project follows
   module, in the OpenAPI document.
 - Add the base of the conformance kit: the check of the OCPI response format,
   and a stub module that can break one check at a time.
+- Add `conformance.Run`, which checks a module by its URL: its registration,
+  response format, message IDs and party headers.
 
 ### Build System
 

@@ -23,8 +23,9 @@ before it reaches a module, the Core API that a module may call, and the
 configuration line that registers a module.
 
 The contract comes with milestone M1. The document is
-[openapi.json](openapi.json); `OpenAPI` returns it in Go. The conformance kit
-comes next, as the [plan](docs/plans/m1-module-contract.md) says.
+[openapi.json](openapi.json); `OpenAPI` returns it in Go. The package
+`conformance` checks a module; its command comes next, as the
+[plan](docs/plans/m1-module-contract.md) says.
 
 | It does | It never does, and where that lives |
 | --- | --- |
