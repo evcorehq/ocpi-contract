@@ -4,28 +4,40 @@ package ocpicontract
 
 import (
 	"encoding/json"
+	"maps"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
 )
 
 type apiParameter struct {
-	Name string `json:"name"`
-	In   string `json:"in"`
+	Ref      string `json:"$ref"`
+	Name     string `json:"name"`
+	In       string `json:"in"`
+	Required bool   `json:"required"`
 }
 
 type apiOperation struct {
-	Security  []map[string][]string      `json:"security"`
-	Responses map[string]json.RawMessage `json:"responses"`
+	Security   []map[string][]string      `json:"security"`
+	Parameters []apiParameter             `json:"parameters"`
+	Responses  map[string]json.RawMessage `json:"responses"`
+}
+
+type apiSchema struct {
+	Pattern string     `json:"pattern"`
+	Not     *apiSchema `json:"not"`
 }
 
 type apiComponents struct {
 	Parameters map[string]apiParameter `json:"parameters"`
+	Schemas    map[string]apiSchema    `json:"schemas"`
 }
 
 type apiDocument struct {
 	OpenAPI    string                             `json:"openapi"`
 	Paths      map[string]map[string]apiOperation `json:"paths"`
+	Webhooks   map[string]map[string]apiOperation `json:"webhooks"`
 	Components apiComponents                      `json:"components"`
 }
 
@@ -126,6 +138,69 @@ func checkProtected(t *testing.T, name string, operation apiOperation) {
 	for _, status := range []string{"401", "403"} {
 		if _, found := operation.Responses[status]; !found {
 			t.Errorf("%s has no %s answer", name, status)
+		}
+	}
+}
+
+func TestOpenAPI_ModuleRequest(t *testing.T) {
+	t.Parallel()
+
+	document := readDocument(t)
+
+	operation, found := document.Webhooks["moduleRequest"]["get"]
+	if !found {
+		t.Fatal("no webhook moduleRequest")
+	}
+
+	want := map[string]bool{
+		HeaderPartyCountryCode: true, HeaderPartyId: true,
+		HeaderPartyRole: true, HeaderOcpiVersion: true,
+	}
+	got := map[string]bool{}
+
+	for _, parameter := range operation.Parameters {
+		key := strings.TrimPrefix(parameter.Ref, "#/components/parameters/")
+		header := document.Components.Parameters[key]
+		got[header.Name] = header.Required
+	}
+
+	if !maps.Equal(got, want) {
+		t.Errorf("required headers = %v, want %v", got, want)
+	}
+}
+
+// The schema of a configuration line accepts what ParseConfig accepts.
+func TestOpenAPI_ConfigurationLine(t *testing.T) {
+	t.Parallel()
+
+	schema := readDocument(t).Components.Schemas["ModuleConfigurationLine"]
+	pattern := regexp.MustCompile(schema.Pattern)
+	refused := regexp.MustCompile(schema.Not.Pattern)
+
+	lines := map[string]bool{
+		"locations     SENDER    http://locations:8080/sender": true,
+		"nltnm-tokens\tRECEIVER\thttps://tokens/a@b":           true,
+		"versions-2 SENDER http://host":                        true,
+		"versions SENDER http://host":                          false,
+		"credentials SENDER http://host":                       false,
+		"Locations SENDER http://host":                         false,
+		"locations sender http://host":                         false,
+		"locations SENDER":                                     false,
+		"locations SENDER ftp://host":                          false,
+		"locations SENDER http://user@host":                    false,
+		"locations SENDER http://host?x=1":                     false,
+		"locations SENDER http://host#x":                       false,
+	}
+
+	for line, want := range lines {
+		_, err := ParseConfig(strings.NewReader(line))
+		if got := err == nil; got != want {
+			t.Errorf("ParseConfig accepts %q: %v, want %v", line, got, want)
+		}
+
+		got := pattern.MatchString(line) && !refused.MatchString(line)
+		if got != want {
+			t.Errorf("the schema accepts %q: %v, want %v", line, got, want)
 		}
 	}
 }
