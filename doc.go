@@ -2,6 +2,11 @@
 // its modules: the OpenAPI document, the header names, the configuration
 // format and the conformance kit.
 //
-// The package is empty until its first milestone. The README says which
-// milestone that is.
+// The gateway names the calling party in the Evcore- headers of each request
+// that it forwards. It clears the ones that came from outside with
+// [RemoveEngineHeaders] and adds its own with [PartyHeaders.Write]. A module
+// reads them with [ParsePartyHeaders].
+//
+// The other parts of the contract come with milestone M1. The plan is in
+// docs/plans.
 package ocpicontract

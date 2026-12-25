@@ -22,8 +22,8 @@ The contract has three parts: the headers that the gateway adds to a request
 before it reaches a module, the Core API that a module may call, and the
 configuration line that registers a module.
 
-The contract is not written yet: it comes with milestone M1. Today the
-repository holds only its tooling.
+The contract comes with milestone M1. The headers are done; the
+[plan](docs/plans/m1-module-contract.md) lists the rest.
 
 | It does | It never does, and where that lives |
 | --- | --- |
@@ -33,6 +33,21 @@ repository holds only its tooling.
 
 `ocpi-contract` is one piece of the EVCore OCPI engine. Every piece can be
 used alone, by any project.
+
+## Party headers
+
+The gateway names the calling party in four headers. It removes every header
+with the prefix `Evcore-` that comes from outside, so a module can trust them:
+
+| Header | Example |
+| --- | --- |
+| `Evcore-Party-Country-Code` | `NL` |
+| `Evcore-Party-Id` | `TNM` |
+| `Evcore-Party-Role` | `CPO,EMSP` |
+| `Evcore-Ocpi-Version` | `2.3.0` |
+
+A module in Go reads them with `ParsePartyHeaders`, and answers HTTP 400 when
+that returns an error.
 
 ## Requirements
 
