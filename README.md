@@ -27,7 +27,7 @@ package `conformance` checks a module, and so does its command, below.
 
 | It does | It never does, and where that lives |
 | --- | --- |
-| Define the headers, the Core API and the module configuration | Implement the Core API: [ocpi-core](https://github.com/evcorehq/ocpi-core) |
+| Define the headers, the Core API and the module configuration | Implement the Core API: [ocpi](https://github.com/evcorehq/ocpi) |
 | Test any module, by its URL, against the contract | Route requests or hold tokens: [ocpi-gateway](https://github.com/evcorehq/ocpi-gateway) |
 | Work without any other piece of the engine | Help to write a module in Go: [ocpi-sdk-go](https://github.com/evcorehq/ocpi-sdk-go) |
 

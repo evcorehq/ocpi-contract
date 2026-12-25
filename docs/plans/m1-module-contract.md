@@ -15,7 +15,7 @@ with a small command around it. It sends real HTTP requests and knows nothing
 about how a module is built.
 
 **Sources:** the engine plan (milestone M1), the decisions in
-[ocpi-core](https://github.com/evcorehq/ocpi-core/tree/main/docs/adr) and
+[ocpi](https://github.com/evcorehq/ocpi/tree/main/docs/adr) and
 [OCPI 2.3.0 Edition 2](https://github.com/ocpi/ocpi/tree/v2.3.0-ed2).
 
 ## Decisions
