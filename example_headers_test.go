@@ -38,8 +38,7 @@ func ExampleParsePartyHeaders_missing() {
 	// Output: 400
 }
 
-// The gateway drops the engine headers that the caller sent, then writes its
-// own.
+// The gateway drops the engine headers of the caller, then writes its own.
 func ExamplePartyHeaders_Write() {
 	header := http.Header{}
 	header.Set("Evcore-Party-Id", "XXX")
