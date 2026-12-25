@@ -4,7 +4,7 @@
     "title": "EVCore OCPI engine: module contract",
     "version": "0.1.0",
     "summary": "The contract between the OCPI engine and its modules.",
-    "description": "The Core API is under `paths`.\n\nFor an outgoing call, a module sends its OCPI request to `{gateway}/{module identifier}/{sender|receiver}/{rest of the path}`, with the headers `Evcore-Target-Country-Code` and `Evcore-Target-Party-Id`. The gateway adds the credentials token of the target party.",
+    "description": "The Core API is under `paths`. The request that a module gets from the gateway is under `webhooks`. The line that registers a module is the schema `ModuleConfigurationLine`.\n\nFor an outgoing call, a module sends its OCPI request to `{gateway}/{module identifier}/{sender|receiver}/{rest of the path}`, with the headers `Evcore-Target-Country-Code` and `Evcore-Target-Party-Id`. The gateway adds the credentials token of the target party.",
     "license": { "name": "MIT", "identifier": "MIT" }
   },
   "paths": {
@@ -81,6 +81,26 @@
           "403": { "$ref": "#/components/responses/Forbidden" },
           "404": { "$ref": "#/components/responses/NotFound" },
           "default": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    }
+  },
+  "webhooks": {
+    "moduleRequest": {
+      "get": {
+        "operationId": "moduleRequest",
+        "summary": "An OCPI request that the gateway forwards to a module",
+        "description": "The same headers come with every HTTP method. The gateway removes `Authorization` and every incoming header with the prefix `Evcore-`. It forwards `X-Request-ID`, `X-Correlation-ID` and the `OCPI-to-*` and `OCPI-from-*` headers unchanged.",
+        "security": [],
+        "parameters": [
+          { "$ref": "#/components/parameters/PartyCountryCodeHeader" },
+          { "$ref": "#/components/parameters/PartyIdHeader" },
+          { "$ref": "#/components/parameters/PartyRoleHeader" },
+          { "$ref": "#/components/parameters/OcpiVersionHeader" }
+        ],
+        "responses": {
+          "200": { "description": "The OCPI response of the module." },
+          "400": { "description": "A party header is missing or wrong." }
         }
       }
     }
@@ -276,6 +296,13 @@
           "detail": { "type": "string" },
           "instance": { "type": "string", "format": "uri-reference" }
         }
+      },
+      "ModuleConfigurationLine": {
+        "type": "string",
+        "description": "One line of the module configuration: the identifier, the role and the base URL, separated by spaces or tabs. The core serves `versions` and `credentials`, so no module can.",
+        "pattern": "^[a-z0-9-]+[ \\t]+(SENDER|RECEIVER)[ \\t]+https?://[^\\s/?#@]+(/[^\\s?#]*)?$",
+        "not": { "pattern": "^(versions|credentials)[ \\t]" },
+        "examples": ["locations SENDER http://locations:8080/sender"]
       }
     }
   }

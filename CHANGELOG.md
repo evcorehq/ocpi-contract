@@ -17,6 +17,8 @@ with the section names of Conventional Changelog. The project follows
   `ModuleInterface` per line, and names every wrong line in its error.
 - Add the contract as an OpenAPI 3.1.0 document, [openapi.json](openapi.json),
   with the Core API. `OpenAPI` returns it, and `make lint-openapi` checks it.
+- Describe the request that a module gets, and the line that registers a
+  module, in the OpenAPI document.
 
 ### Build System
 
