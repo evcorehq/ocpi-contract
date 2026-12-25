@@ -1,6 +1,6 @@
 # M1 plan: module contract v0
 
-- Status: Proposal
+- Status: Accepted
 - Date: 2026-12-24
 
 **Goal:** publish version 0 of the contract between the engine and its
@@ -18,19 +18,19 @@ about how a module is built.
 [ocpi-core](https://github.com/evcorehq/ocpi-core/tree/main/docs/adr) and
 [OCPI 2.3.0 Edition 2](https://github.com/ocpi/ocpi/tree/v2.3.0-ed2).
 
-## Decisions to confirm
+## Decisions
 
-M1 freezes the names below. A change after M1 breaks every module, so confirm
-them before task 1 is merged.
+The maintainer confirmed these on 2026-12-25. M1 freezes the names below: a
+change after M1 breaks every module.
 
-| # | Question | Proposal | Reason |
+| # | Question | Decision | Reason |
 | --- | --- | --- | --- |
 | P1 | The prefix of the party headers | `Evcore-` | One prefix, so the gateway can drop every incoming header that starts with it. No `X-`, which RFC 6648 advises against |
 | P2 | A party with more than one role | `Evcore-Party-Role` holds every role of the calling party, sorted, separated by commas | OCPI does not say in which role a party sends a request |
 | P3 | The format of the module configuration | One text line per module interface | It needs no parser from outside the standard library |
 | P4 | How a module names the target of an outgoing call | Two target headers, and the module and interface in the path | The module never learns the URL or the token of the other party |
 | P5 | Errors of the Core API | `application/problem+json` (RFC 9457) | The Core API is not an OCPI interface, so it does not use the OCPI response format |
-| P6 | How the core knows its caller | A bearer secret, one for the gateway and one for the modules | Only the gateway may read tokens (ADR 0004) |
+| P6 | How the core knows its caller | Two bearer tokens: one for the gateway, one that all modules share | Only the gateway may read credentials tokens (ADR 0004) |
 
 ## Global constraints
 
@@ -83,8 +83,11 @@ For an outgoing call, a module sends the request to
   Versions and Credentials, and answers 401 for any other module (OCPI 2.3.0,
   "Authorization header").
 - A party is `country_code`, `party_id`, `roles` and `ocpi_version`.
-- Every operation answers 401 without a valid secret, and 403 when the secret
-  is not the one of an allowed caller.
+- Every operation needs `Authorization: Bearer {token}`, with the token of the
+  gateway or the token of the modules. Without one of them, the answer is 401.
+- The answer is 403 when the token belongs to a caller that the operation does
+  not allow. So a module that asks for an endpoint, which holds a credentials
+  token, gets 403.
 
 ### Part 3: module configuration
 
@@ -228,7 +231,7 @@ func (m ModuleInterface) String() string // the line, one space between fields
 - [ ] `TestOpenAPI_NamesTheHeaders`: the names under `components.parameters`
   with `"in": "header"` are exactly the six `Evcore-` constants of task 1.
 - [ ] `TestOpenAPI_Operations`: the document has exactly the three operations of
-  part 2, and each one has a 401 and a 403 answer.
+  part 2, and each one has the bearer security scheme and a 401 and a 403 answer.
 - [ ] Write the document: the three operations under `paths`; the request that
   a module receives under `webhooks`, with the party headers as required
   parameters; the configuration line as a schema with its pattern.
