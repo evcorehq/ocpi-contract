@@ -22,8 +22,9 @@ The contract has three parts: the headers that the gateway adds to a request
 before it reaches a module, the Core API that a module may call, and the
 configuration line that registers a module.
 
-The contract comes with milestone M1. The headers are done; the
-[plan](docs/plans/m1-module-contract.md) lists the rest.
+The contract comes with milestone M1. The headers and the module
+configuration are done; the [plan](docs/plans/m1-module-contract.md) lists the
+rest.
 
 | It does | It never does, and where that lives |
 | --- | --- |
@@ -48,6 +49,17 @@ with the prefix `Evcore-` that comes from outside, so a module can trust them:
 
 A module in Go reads them with `ParsePartyHeaders`, and answers HTTP 400 when
 that returns an error.
+
+## Module configuration
+
+The gateway and the core read the same file, with one line per module
+interface: the identifier, the role and the base URL. `ParseConfig` reads it.
+
+```text
+# identifier  role      base URL
+locations     SENDER    http://locations:8080/sender
+locations     RECEIVER  http://locations:8080/receiver
+```
 
 ## Requirements
 
