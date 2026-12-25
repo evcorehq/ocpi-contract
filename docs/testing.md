@@ -223,7 +223,6 @@ the same commands. Run `make check` before pushing.
 - Category: shared platform code. Coverage floor: 90%; `cmd/*` 50%.
 - Levels: unit tests only so far. The conformance kit brings functional tests
   in M1.
-- Fuzz targets: `FuzzParsePartyHeaders`. Owed in M1 by the parser of the
-  module configuration file.
+- Fuzz targets: `FuzzParsePartyHeaders` and `FuzzParseConfig`.
 - Named hot paths: none. The kit runs in tests, not in the request path.
 - Database: none, so no `testdb` and no obligations registry.

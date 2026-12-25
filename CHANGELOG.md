@@ -13,6 +13,8 @@ with the section names of Conventional Changelog. The project follows
 - Add the header names of the contract, and `ParsePartyHeaders`,
   `PartyHeaders.Write` and `RemoveEngineHeaders` to read, write and clear the
   party headers.
+- Add the module configuration format: `ParseConfig` reads one
+  `ModuleInterface` per line, and names every wrong line in its error.
 
 ### Build System
 

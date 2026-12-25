@@ -7,6 +7,9 @@
 // [RemoveEngineHeaders] and adds its own with [PartyHeaders.Write]. A module
 // reads them with [ParsePartyHeaders].
 //
+// The gateway and the core find the modules in a configuration of one line
+// per module interface, which [ParseConfig] reads.
+//
 // The other parts of the contract come with milestone M1. The plan is in
 // docs/plans.
 package ocpicontract
