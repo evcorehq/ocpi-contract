@@ -40,3 +40,4 @@ with the section names of Conventional Changelog. The project follows
   [docs/plans](docs/plans/m1-module-contract.md).
 - Accept the M1 plan (P1 to P6). Two bearer tokens protect the Core API: one
   for the gateway, one for the modules (P6).
+- Follow the rename of `ocpi-core` to `ocpi` in the links.

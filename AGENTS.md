@@ -18,7 +18,7 @@ What belongs here:
 
 What belongs to another piece. Do not add it here:
 
-- Implement the Core API: [ocpi-core](https://github.com/evcorehq/ocpi-core).
+- Implement the Core API: [ocpi](https://github.com/evcorehq/ocpi).
 - Route requests or hold tokens:
   [ocpi-gateway](https://github.com/evcorehq/ocpi-gateway).
 - Help to write a module in Go:
