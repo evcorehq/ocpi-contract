@@ -8,6 +8,12 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- Add the header names of the contract, and `ParsePartyHeaders`,
+  `PartyHeaders.Write` and `RemoveEngineHeaders` to read, write and clear the
+  party headers.
+
 ### Build System
 
 - Add the shared tooling of the EVCore Go repositories: CI, Makefile,
