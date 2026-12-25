@@ -223,6 +223,7 @@ the same commands. Run `make check` before pushing.
 - Category: shared platform code. Coverage floor: 90%; `cmd/*` 50%.
 - Levels: unit and functional tests. The functional tests hold `openapi.json`
   equal to the Go code.
-- Fuzz targets: `FuzzParsePartyHeaders` and `FuzzParseConfig`.
+- Fuzz targets: `FuzzParsePartyHeaders`, `FuzzParseConfig` and
+  `FuzzEnvelope`.
 - Named hot paths: none. The kit runs in tests, not in the request path.
 - Database: none, so no `testdb` and no obligations registry.
