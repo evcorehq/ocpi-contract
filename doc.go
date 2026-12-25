@@ -13,5 +13,6 @@
 // [OpenAPI] returns the contract as an OpenAPI document. It also describes the
 // Core API, which the core serves to the gateway and the modules.
 //
-// The package conformance checks a module, by its URL, against the contract.
+// The package conformance checks a module, by its URL, against the
+// contract. The command ocpi-conformance does so for a configuration file.
 package ocpicontract

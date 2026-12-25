@@ -22,10 +22,8 @@ The contract has three parts: the headers that the gateway adds to a request
 before it reaches a module, the Core API that a module may call, and the
 configuration line that registers a module.
 
-The contract comes with milestone M1. The document is
-[openapi.json](openapi.json); `OpenAPI` returns it in Go. The package
-`conformance` checks a module; its command comes next, as the
-[plan](docs/plans/m1-module-contract.md) says.
+The document is [openapi.json](openapi.json); `OpenAPI` returns it in Go. The
+package `conformance` checks a module, and so does its command, below.
 
 | It does | It never does, and where that lives |
 | --- | --- |
@@ -61,6 +59,29 @@ interface: the identifier, the role and the base URL. `ParseConfig` reads it.
 locations     SENDER    http://locations:8080/sender
 locations     RECEIVER  http://locations:8080/receiver
 ```
+
+## Usage
+
+`ocpi-conformance` checks every module of a configuration file by its URL:
+
+```sh
+go run github.com/evcorehq/ocpi-contract/cmd/ocpi-conformance@main \
+  -config modules.conf -party NL/TNM -role CPO -timeout 5s
+```
+
+Only `-config` is required. The command prints one line per check, with the
+reason of each failure:
+
+```text
+PASS locations SENDER reachable
+FAIL locations SENDER envelope: timestamp is not an OCPI DateTime in UTC (OCPI 2.3.0, "Response format")
+```
+
+| Exit status | Meaning |
+| --- | --- |
+| 0 | Every check passes |
+| 1 | A check fails |
+| 2 | The command line or the configuration is wrong |
 
 ## Requirements
 
