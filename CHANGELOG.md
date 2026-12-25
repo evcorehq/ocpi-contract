@@ -19,6 +19,8 @@ with the section names of Conventional Changelog. The project follows
   with the Core API. `OpenAPI` returns it, and `make lint-openapi` checks it.
 - Describe the request that a module gets, and the line that registers a
   module, in the OpenAPI document.
+- Add the base of the conformance kit: the check of the OCPI response format,
+  and a stub module that can break one check at a time.
 
 ### Build System
 
