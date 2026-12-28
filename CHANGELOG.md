@@ -38,6 +38,10 @@ with the section names of Conventional Changelog. The project follows
 
 ### Documentation
 
+- Each package below the root has a README. `make readmes` writes them from the
+  Go doc comments, and CI checks them.
+- The package page shows a request from the gateway to a module, and the comment
+  of `conformance` lists its checks.
 - Add the plan of milestone M1, the module contract, in
   [docs/plans](docs/plans/m1-module-contract.md).
 - Accept the M1 plan (P1 to P6). Two bearer tokens protect the Core API: one

@@ -21,6 +21,9 @@ COVER_SKIP ?= /internal/testutil$$|/scripts(/|$$)|/gen(/|$$)
 TESTKIT_VERSION ?= v0.0.0-20261221015352-8edd5be22f46
 COVERFLOOR ?= go run github.com/evcorehq/testkit/cmd/coverfloor@$(TESTKIT_VERSION)
 TESTLEVELS ?= go run github.com/evcorehq/testkit/cmd/testlevels@$(TESTKIT_VERSION)
+# pkgreadme writes and checks the README of each package.
+PKGREADME_VERSION ?= v0.0.0-20261228161037-35581a6a5a3a
+PKGREADME ?= go run github.com/evcorehq/testkit/cmd/pkgreadme@$(PKGREADME_VERSION)
 # markdownlint-cli version for lint-md, the same as in CI.
 MARKDOWNLINT_VERSION ?= 0.45.0
 # Redocly CLI version for lint-openapi, the same as in CI.
@@ -127,6 +130,9 @@ lint: ## Run golangci-lint (it includes staticcheck), go vet and the test-levels
 lint-levels: ## Check that each test file belongs to one test level (docs/testing.md section 4).
 	@$(TESTLEVELS) .
 
+lint-readmes: ## Check that the README of each package matches its Go comments and examples.
+	@$(PKGREADME) -check .
+
 lint-md: ## Run markdownlint (MARKDOWNLINT_VERSION, needs npx) on every Markdown file. Fails on any finding.
 	@npx --yes markdownlint-cli@$(MARKDOWNLINT_VERSION) --config .markdownlint.json --ignore node_modules --ignore reports '**/*.md'
 
@@ -141,6 +147,9 @@ format: ## Format Go code to maintain consistent styling across the codebase.
 	@gofmt -w .
 
 ##@ Documentation
+readmes: ## Write the README of each package inside the module from its Go comments and examples.
+	@$(PKGREADME) .
+
 pkgsite: ## Start a local pkgsite server to browse Go documentation interactively.
 	@echo "Stopping any running pkgsite processes..."
 	@pkill pkgsite || true
