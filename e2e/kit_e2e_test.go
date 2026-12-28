@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/evcorehq/ocpi-contract/internal/stubmodule"
+	"github.com/evcorehq/ocpicontract/internal/stubmodule"
 )
 
 // Scenario: M1 exit gate "the kit runs against a stub module".

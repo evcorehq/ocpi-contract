@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	ocpicontract "github.com/evcorehq/ocpi-contract"
+	"github.com/evcorehq/ocpicontract"
 )
 
 var (

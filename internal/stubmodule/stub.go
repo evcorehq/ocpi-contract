@@ -13,7 +13,7 @@ import (
 	"net/http"
 	"time"
 
-	ocpicontract "github.com/evcorehq/ocpi-contract"
+	"github.com/evcorehq/ocpicontract"
 )
 
 // The OCPI status codes of the answers.

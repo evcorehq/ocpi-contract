@@ -1,12 +1,12 @@
 # AGENTS.md
 
-This file is for people and coding agents who change `ocpi-contract`. It
+This file is for people and coding agents who change `ocpicontract`. It
 lists the tools you need, the commands to run and the rules of the project.
 [CONTRIBUTING.md](CONTRIBUTING.md) explains the pull request process.
 
 ## What this repository is
 
-`ocpi-contract` holds the contract between the EVCore OCPI engine and its
+`ocpicontract` holds the contract between the EVCore OCPI engine and its
 modules: the OpenAPI document, the header names, the configuration format and
 the conformance kit.
 
@@ -20,9 +20,9 @@ What belongs to another piece. Do not add it here:
 
 - Implement the Core API: [ocpi](https://github.com/evcorehq/ocpi).
 - Route requests or hold tokens:
-  [ocpi-gateway](https://github.com/evcorehq/ocpi-gateway).
+  [ocpigateway](https://github.com/evcorehq/ocpigateway).
 - Help to write a module in Go:
-  [ocpi-sdk-go](https://github.com/evcorehq/ocpi-sdk-go).
+  [ocpisdk](https://github.com/evcorehq/ocpisdk).
 
 ## Terminology
 

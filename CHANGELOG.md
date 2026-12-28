@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### ⚠ BREAKING CHANGES
+
+- The repository `ocpi-contract` is now `ocpicontract`. The module path is
+  `github.com/evcorehq/ocpicontract`. The package names do not change.
+
 ### Features
 
 - Add the header names of the contract, and `ParsePartyHeaders`,

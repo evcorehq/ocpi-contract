@@ -1,3 +1,3 @@
-module github.com/evcorehq/ocpi-contract
+module github.com/evcorehq/ocpicontract
 
 go 1.26.0

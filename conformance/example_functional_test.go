@@ -8,9 +8,9 @@ import (
 	"net/http/httptest"
 	"time"
 
-	ocpicontract "github.com/evcorehq/ocpi-contract"
-	"github.com/evcorehq/ocpi-contract/conformance"
-	"github.com/evcorehq/ocpi-contract/internal/stubmodule"
+	"github.com/evcorehq/ocpicontract"
+	"github.com/evcorehq/ocpicontract/conformance"
+	"github.com/evcorehq/ocpicontract/internal/stubmodule"
 )
 
 // Check a module by its URL. Here the module is a stub that passes.

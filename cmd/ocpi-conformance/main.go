@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	ocpicontract "github.com/evcorehq/ocpi-contract"
-	"github.com/evcorehq/ocpi-contract/conformance"
+	"github.com/evcorehq/ocpicontract"
+	"github.com/evcorehq/ocpicontract/conformance"
 )
 
 // The exit statuses.

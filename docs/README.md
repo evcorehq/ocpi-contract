@@ -1,4 +1,4 @@
-# ocpi-contract documentation
+# ocpicontract documentation
 
 This folder holds the documents that do not fit in godoc.
 

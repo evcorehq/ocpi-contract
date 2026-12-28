@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	ocpicontract "github.com/evcorehq/ocpi-contract"
-	"github.com/evcorehq/ocpi-contract/internal/stubmodule"
+	"github.com/evcorehq/ocpicontract"
+	"github.com/evcorehq/ocpicontract/internal/stubmodule"
 )
 
 const (
