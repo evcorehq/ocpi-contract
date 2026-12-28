@@ -10,8 +10,9 @@ Package stubmodule is a module that passes every check of the conformance kit,
 and that a test can tell to break one.
 
 The tests of the kit use it to prove that each check passes for a good module
-and fails for a [Fault] of its own. It also shows the least that a module has to
-answer.
+and fails for a [Fault] of its own. Only the check of the registration has no
+Fault: its test changes the target instead. The module also shows the least that
+a module has to answer.
 
 ## Reference
 
