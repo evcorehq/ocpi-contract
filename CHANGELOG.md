@@ -33,6 +33,8 @@ with the section names of Conventional Changelog. The project follows
 - Adopt the testing policy in [docs/testing.md](docs/testing.md): four test
   levels, set by file name and build constraint, and a coverage floor per
   package. CI checks both.
+- Dependabot looks for new versions on the first day of every other month, at
+  00:00 UTC, and no longer every Monday.
 
 ### Documentation
 
