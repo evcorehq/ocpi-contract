@@ -44,6 +44,8 @@ The first release. The API can change in any version before v1.0.0.
   package. CI checks both.
 - Dependabot looks for new versions on the first day of every other month, at
   00:00 UTC, and no longer every Monday.
+- `scripts/annotate-go-diagnostics.sh` escapes its messages in bash 3.2 of macOS
+  too. Its tests failed there, so `scripts/release.sh` stopped before the tag.
 
 ### Documentation
 
