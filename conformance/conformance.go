@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	ocpicontract "github.com/evcorehq/ocpi-contract"
+	"github.com/evcorehq/ocpicontract"
 )
 
 // Target is the module interface to check, and the party that the requests

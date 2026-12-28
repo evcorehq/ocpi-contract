@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"net/http"
 
-	ocpicontract "github.com/evcorehq/ocpi-contract"
+	"github.com/evcorehq/ocpicontract"
 )
 
 // A module reads the party that calls from the request.

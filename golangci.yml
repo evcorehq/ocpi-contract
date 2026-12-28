@@ -76,7 +76,7 @@ linters:
           # names it with its reason.
           allow:
             - $gostd
-            - github.com/evcorehq/ocpi-contract
+            - github.com/evcorehq/ocpicontract
   exclusions:
     # Generated code (sqlc, buf, protoc) is not linted.
     generated: lax

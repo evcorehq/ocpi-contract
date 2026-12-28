@@ -1,11 +1,11 @@
-# ocpi-contract
+# ocpicontract
 
-[![CI](https://github.com/evcorehq/ocpi-contract/actions/workflows/ci.yml/badge.svg)](https://github.com/evcorehq/ocpi-contract/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/evcorehq/ocpi-contract.svg)](https://pkg.go.dev/github.com/evcorehq/ocpi-contract)
-[![Go version](https://img.shields.io/github/go-mod/go-version/evcorehq/ocpi-contract?logo=go)](#requirements)
+[![CI](https://github.com/evcorehq/ocpicontract/actions/workflows/ci.yml/badge.svg)](https://github.com/evcorehq/ocpicontract/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/evcorehq/ocpicontract.svg)](https://pkg.go.dev/github.com/evcorehq/ocpicontract)
+[![Go version](https://img.shields.io/github/go-mod/go-version/evcorehq/ocpicontract?logo=go)](#requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-`ocpi-contract` holds the contract between the EVCore OCPI engine and its
+`ocpicontract` holds the contract between the EVCore OCPI engine and its
 modules: the OpenAPI document, the header names, the configuration format and
 the conformance kit.
 
@@ -28,10 +28,10 @@ package `conformance` checks a module, and so does its command, below.
 | It does | It never does, and where that lives |
 | --- | --- |
 | Define the headers, the Core API and the module configuration | Implement the Core API: [ocpi](https://github.com/evcorehq/ocpi) |
-| Test any module, by its URL, against the contract | Route requests or hold tokens: [ocpi-gateway](https://github.com/evcorehq/ocpi-gateway) |
-| Work without any other piece of the engine | Help to write a module in Go: [ocpi-sdk-go](https://github.com/evcorehq/ocpi-sdk-go) |
+| Test any module, by its URL, against the contract | Route requests or hold tokens: [ocpigateway](https://github.com/evcorehq/ocpigateway) |
+| Work without any other piece of the engine | Help to write a module in Go: [ocpisdk](https://github.com/evcorehq/ocpisdk) |
 
-`ocpi-contract` is one piece of the EVCore OCPI engine. Every piece can be
+`ocpicontract` is one piece of the EVCore OCPI engine. Every piece can be
 used alone, by any project.
 
 ## Party headers
@@ -65,7 +65,7 @@ locations     RECEIVER  http://locations:8080/receiver
 `ocpi-conformance` checks every module of a configuration file by its URL:
 
 ```sh
-go run github.com/evcorehq/ocpi-contract/cmd/ocpi-conformance@main \
+go run github.com/evcorehq/ocpicontract/cmd/ocpi-conformance@main \
   -config modules.conf -party NL/TNM -role CPO -timeout 5s
 ```
 
@@ -95,7 +95,7 @@ modules:
 
 | Module | Why |
 | --- | --- |
-| None | `ocpi-contract` uses the standard library only. |
+| None | `ocpicontract` uses the standard library only. |
 
 ## Documentation
 

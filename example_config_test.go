@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	ocpicontract "github.com/evcorehq/ocpi-contract"
+	"github.com/evcorehq/ocpicontract"
 )
 
 // The gateway and the core read the same file, one module interface a line.

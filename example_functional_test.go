@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 
-	ocpicontract "github.com/evcorehq/ocpi-contract"
+	"github.com/evcorehq/ocpicontract"
 )
 
 // Example follows one request through the engine. The gateway forwards it with

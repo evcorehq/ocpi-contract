@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/evcorehq/ocpi-contract/internal/stubmodule"
+	"github.com/evcorehq/ocpicontract/internal/stubmodule"
 )
 
 const option = "-config"

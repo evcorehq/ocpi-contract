@@ -1,7 +1,7 @@
 # conformance
 
 ```go
-import "github.com/evcorehq/ocpi-contract/conformance"
+import "github.com/evcorehq/ocpicontract/conformance"
 ```
 
 Package conformance checks a module against the contract of the EVCore OCPI
@@ -23,7 +23,7 @@ that asks for it.
 
 The package reference also explains:
 
-- [In a test and in CI](https://pkg.go.dev/github.com/evcorehq/ocpi-contract/conformance#hdr-In_a_test_and_in_CI)
+- [In a test and in CI](https://pkg.go.dev/github.com/evcorehq/ocpicontract/conformance#hdr-In_a_test_and_in_CI)
 
 ## Example
 
@@ -69,15 +69,15 @@ party-headers true
 
 | Name | What it is |
 | --- | --- |
-| [`Result`](https://pkg.go.dev/github.com/evcorehq/ocpi-contract/conformance#Result) | Result is the outcome of one check. |
-| [`Run`](https://pkg.go.dev/github.com/evcorehq/ocpi-contract/conformance#Run) | Run does every check, in a fixed order, and returns one result for each. |
-| [`Target`](https://pkg.go.dev/github.com/evcorehq/ocpi-contract/conformance#Target) | Target is the module interface to check, and the party that the requests come from. |
+| [`Result`](https://pkg.go.dev/github.com/evcorehq/ocpicontract/conformance#Result) | Result is the outcome of one check. |
+| [`Run`](https://pkg.go.dev/github.com/evcorehq/ocpicontract/conformance#Run) | Run does every check, in a fixed order, and returns one result for each. |
+| [`Target`](https://pkg.go.dev/github.com/evcorehq/ocpicontract/conformance#Target) | Target is the module interface to check, and the party that the requests come from. |
 
-The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocpi-contract/conformance).
-This package is part of [`ocpi-contract`](../README.md).
+The full reference is on [pkg.go.dev](https://pkg.go.dev/github.com/evcorehq/ocpicontract/conformance).
+This package is part of [`ocpicontract`](../README.md).
 
 _This file comes from the Go source: change the package comment or the example,
 then run `make readmes`._
 
-[Result]: https://pkg.go.dev/github.com/evcorehq/ocpi-contract/conformance#Result
-[Run]: https://pkg.go.dev/github.com/evcorehq/ocpi-contract/conformance#Run
+[Result]: https://pkg.go.dev/github.com/evcorehq/ocpicontract/conformance#Result
+[Run]: https://pkg.go.dev/github.com/evcorehq/ocpicontract/conformance#Run
