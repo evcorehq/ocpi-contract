@@ -213,7 +213,7 @@ row in the same change.
 | `make test-e2e` | The packages that hold `*_e2e_test.go` files, with `-tags=e2e` | Required |
 | `make test-race` | `go test -race -count=1 ./...` | Optional |
 | `make test-coverage` | Unit, functional and integration once under `-race`, held to section 8 | Required |
-| `FUZZ_TIME=10s make test-fuzz` | Each fuzz target for `FUZZ_TIME` (default 5s) | No |
+| `make test-fuzz` | Each fuzz target for `FUZZ_TIME` (default `100000x`, inputs) | No |
 | `make test-bench` | Benchmarks for `BENCH_TIME` (default 1s) | No |
 | `make test-scripts` | The bats tests of `scripts/*.bats` | No |
 

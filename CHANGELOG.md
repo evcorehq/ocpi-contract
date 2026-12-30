@@ -32,6 +32,8 @@ with the section names of Conventional Changelog. The project follows
 - `make api-diff`, the check for a breaking change in CI and the annotations of
   CI handle a base without a `go.mod`, a long list of commits and a file name
   with a comma.
+- By default, `make test-fuzz` runs each target for a number of inputs, not for
+  a time. With a time, Go can fail when no input failed.
 
 ## [v0.1.0] - 2026-12-28
 
