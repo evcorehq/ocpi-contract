@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Documentation
+
+- `CONTRIBUTING.md` says when the module path needs the major version, such as
+  `/v2`.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
@@ -21,6 +26,12 @@ with the section names of Conventional Changelog. The project follows
 - `make test-fuzz` fails when a package does not compile. Before, it left out the
   fuzz targets of that package and passed.
 - CI also shows the compile errors of `go vet` at their line in the pull request.
+- `scripts/release.sh` also stops for an untracked file, and removes the local
+  tag when a hook or a rule declines it at every push address of origin, so the
+  release can run again.
+- `make api-diff`, the check for a breaking change in CI and the annotations of
+  CI handle a base without a `go.mod`, a long list of commits and a file name
+  with a comma.
 
 ## [v0.1.0] - 2026-12-28
 
