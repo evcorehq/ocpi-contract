@@ -66,14 +66,14 @@ The `Makefile` is the same in every Go repository of the OCPI engine.
 | Command | What it does |
 | --- | --- |
 | `make build` | Compile every package, and every command under `./cmd` into `bin/` |
-| `make test` | Coverage run of every level, then the fuzzers and the end-to-end tests |
+| `make test` | The coverage run, then the fuzzers and the end-to-end tests |
 | `make check` | Lint, unit, functional, integration and script tests, and build: what CI checks |
 | `make test-unit` | Unit tests only (`*_test.go`, `-tags=unit`) |
 | `make test-functional` | Functional tests only (`*_functional_test.go`, `-tags=functional`) |
 | `make test-integration` | Integration tests only (`*_integration_test.go`, `-tags=integration`), on PostgreSQL 19 in Docker |
 | `make test-e2e` | End-to-end tests only (`*_e2e_test.go`, `-tags=e2e`), two engines in Docker |
-| `make test-race` | Every level with the race detector |
-| `make test-coverage` | Every level under `-race`, each package held to its floor (90%, `cmd/*` 50%) |
+| `make test-race` | Unit, functional and integration tests with the race detector |
+| `make test-coverage` | Unit, functional and integration tests under `-race`, each package held to its floor (90%, `cmd/*` 50%) |
 | `make test-coverage-html` | The coverage report, in `reports/coverage.html` |
 | `make test-example` | The `Example` functions |
 | `make test-fuzz` | Each fuzz target for `FUZZ_TIME` (default `100000x`, inputs) |

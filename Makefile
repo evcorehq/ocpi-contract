@@ -124,7 +124,7 @@ api-diff: ## List exported API changes compared with API_BASE (a git ref, defaul
 	elif [ "$$old" != "$(MODULE)" ]; then \
 		echo "The module path changed from $$old to $(MODULE)."; status=0; \
 	else \
-		(cd reports/api-base && $(APIDIFF) -m -w ../api-base.export $(MODULE)); status=$$?; \
+		(cd reports/api-base && GOWORK=off $(APIDIFF) -m -w ../api-base.export $(MODULE)); status=$$?; \
 		if [ $$status -eq 0 ]; then $(APIDIFF) -m reports/api-base.export $(MODULE); status=$$?; fi; \
 	fi; \
 	git worktree remove --force reports/api-base; \
@@ -158,7 +158,7 @@ lint-openapi: ## Validate openapi.json with Redocly CLI (REDOCLY_VERSION, needs 
 format: ## Format Go code to maintain consistent styling across the codebase.
 	@rg --files -g '*.go' | xargs gci write
 	@rg --files -g '*.go' | xargs gofumpt -l -w
-	@rg --files -g '*.go' | xargs golines -w
+	@rg --files -g '*.go' | xargs golines -m 80 -w
 	@gofmt -w .
 
 ##@ Documentation

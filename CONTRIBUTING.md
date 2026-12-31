@@ -14,12 +14,13 @@ Thanks for your interest in improving `ocpicontract`.
 ### Lint configuration
 
 `golangci.yml` is shared with the other repositories of the OCPI engine. It
-enables every linter (`default: all`) and every revive rule. Only the module
-lists in the `depguard` and `wrapcheck` settings, the `exhaustruct` type list
-and the exclusions for the layout of each repository differ. Change a rule in
-every repository in the same way. Fix a finding instead of excluding it; add a
-`//nolint:<linter> // <reason>` comment only where the spec or the layout of
-the code needs it, and give the reason.
+starts from every linter (`default: all`) and every revive rule, and names the
+few that are off: the `disable` list, and the revive rules with `disabled:
+true`. Only the module lists in the `depguard` and `wrapcheck` settings, the
+`exhaustruct` type list and the exclusions for the layout of each repository
+differ. Change a rule in every repository in the same way. Fix a finding
+instead of excluding it; add a `//nolint:<linter> // <reason>` comment only
+where the spec or the layout of the code needs it, and give the reason.
 
 ## What to include in PRs
 
@@ -88,7 +89,9 @@ stay under one license holder and be relicensed in the future.
 ## Releasing
 
 Only the maintainer releases, from a machine with GPG set up, because every
-tag is signed and annotated.
+tag is signed and annotated. The public key must be registered on the
+maintainer's GitHub account: the Release workflow checks the tag against it.
+The release script also needs the GitHub CLI, signed in with `gh auth login`.
 
 1. Move the `Unreleased` lines of `CHANGELOG.md` to a new section for the
    version, on a branch named `release/vX.Y.Z`. A push to that branch starts
