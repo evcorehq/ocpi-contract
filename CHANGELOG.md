@@ -34,6 +34,10 @@ with the section names of Conventional Changelog. The project follows
   with a comma.
 - By default, `make test-fuzz` runs each target for a number of inputs, not for
   a time. With a time, Go can fail when no input failed.
+- `scripts/release.sh` and the Release workflow succeed when the other one
+  creates the GitHub release first.
+- The release notes keep a link whose label and definition differ in case.
+- `make pkgsite` runs in the foreground, so it shows why it cannot start.
 
 ## [v0.1.0] - 2026-12-28
 
