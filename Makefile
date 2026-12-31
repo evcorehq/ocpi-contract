@@ -2,7 +2,7 @@
 # the copies the same: the module path comes from go.mod, and a test
 # target runs nothing in a repository that has no test of its kind.
 
-MODULE := $(shell go list -m)
+MODULE := $(shell GOWORK=off go list -m)
 NAME := $(notdir $(MODULE))
 DATE := $(shell date +%Y)
 # A number of inputs, because Go can fail without a reason when a time ends
@@ -109,6 +109,7 @@ API_BASE ?= origin/main
 APIDIFF ?= go run golang.org/x/exp/cmd/apidiff@latest
 GORELEASE ?= go run golang.org/x/exp/cmd/gorelease@latest
 
+api-diff: export GOWORK := off
 api-diff: ## List exported API changes compared with API_BASE (a git ref, default origin/main). Reports only.
 	@mkdir -p reports
 	@git worktree remove --force reports/api-base >/dev/null 2>&1 || true
