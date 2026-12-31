@@ -109,7 +109,6 @@ API_BASE ?= origin/main
 APIDIFF ?= go run golang.org/x/exp/cmd/apidiff@latest
 GORELEASE ?= go run golang.org/x/exp/cmd/gorelease@latest
 
-api-diff: export GOWORK := off
 api-diff: ## List exported API changes compared with API_BASE (a git ref, default origin/main). Reports only.
 	@mkdir -p reports
 	@git worktree remove --force reports/api-base >/dev/null 2>&1 || true
@@ -119,14 +118,14 @@ api-diff: ## List exported API changes compared with API_BASE (a git ref, defaul
 		git worktree remove --force reports/api-base; \
 		exit 0; \
 	fi; \
-	old="$$(cd reports/api-base && go list -m)"; status=$$?; \
+	old="$$(cd reports/api-base && GOWORK=off go list -m)"; status=$$?; \
 	if [ $$status -ne 0 ]; then \
 		echo "The module path of the base could not be read."; \
 	elif [ "$$old" != "$(MODULE)" ]; then \
 		echo "The module path changed from $$old to $(MODULE)."; status=0; \
 	else \
 		(cd reports/api-base && GOWORK=off $(APIDIFF) -m -w ../api-base.export $(MODULE)); status=$$?; \
-		if [ $$status -eq 0 ]; then $(APIDIFF) -m reports/api-base.export $(MODULE); status=$$?; fi; \
+		if [ $$status -eq 0 ]; then GOWORK=off $(APIDIFF) -m reports/api-base.export $(MODULE); status=$$?; fi; \
 	fi; \
 	git worktree remove --force reports/api-base; \
 	exit $$status
