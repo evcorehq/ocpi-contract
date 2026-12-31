@@ -216,6 +216,12 @@ release() {
   [[ "${output}" == *"already exists"* ]]
 }
 
+@test "a tag of origin that only ends in the same name does not stop the release" {
+  git push --quiet origin main:refs/tags/archive/v1.2.0
+  release v1.2.0
+  [ "${status}" -eq 0 ]
+}
+
 @test "an existing GitHub release stops the release" {
   : > "${STATE}/release"
   release v1.2.0

@@ -66,7 +66,7 @@ if git show-ref --verify --quiet "refs/tags/${tag}"; then
   exit 1
 fi
 
-if git ls-remote --tags origin "${tag}" | grep -q "${tag}$"; then
+if git ls-remote origin "refs/tags/${tag}" | grep -q .; then
   echo "tag '${tag}' already exists on origin" >&2
   exit 1
 fi

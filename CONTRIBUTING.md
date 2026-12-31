@@ -102,8 +102,10 @@ The release script also needs the GitHub CLI, signed in with `gh auth login`.
    the tree, finds the `CHANGELOG.md` section of the version, and checks that
    Full tests passed for the same files. It then runs `make check`, creates the
    signed tag, pushes it and publishes the GitHub release with that section as
-   notes. If another change went into `main` after the release branch, run
-   Full tests on `main` first: `gh workflow run full-tests.yml --ref main`.
+   notes. If another change went into `main` after the release branch, first
+   move its changelog lines to that section in a pull request, and check the
+   suggested version again. Then run Full tests on `main`:
+   `gh workflow run full-tests.yml --ref main`.
 
 The Release workflow checks that a pushed `v*` tag is annotated and that
 `git tag -v` accepts its signature, using the GPG keys of the maintainer's

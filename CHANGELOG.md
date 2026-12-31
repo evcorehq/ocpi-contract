@@ -19,6 +19,8 @@ with the section names of Conventional Changelog. The project follows
   compares with the commit that was replaced, not with the new one.
 - `make format` wraps lines at 80 columns, the limit of `make lint`.
 - `make api-diff` ignores a local `go.work`.
+- `scripts/release.sh` checks the exact tag on origin, and the Release workflow does
+  not create a tag that is missing.
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
   files that it releases.
 - CI and the Weekly workflow run the tests on the latest stable Go only. The
