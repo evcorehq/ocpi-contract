@@ -10,6 +10,8 @@ with the section names of Conventional Changelog. The project follows
 
 ### Documentation
 
+- The guides name the test levels that each command runs, the level of an
+  example, the lint rules that are off, and what a release needs.
 - `CONTRIBUTING.md` says when the module path needs the major version, such as
   `/v2`.
 
