@@ -20,7 +20,7 @@ with the section names of Conventional Changelog. The project follows
 - CI finishes the run of every push to `main`. After a force push, the API check
   compares with the commit that was replaced, not with the new one.
 - `make format` wraps lines at 80 columns, the limit of `make lint`.
-- `make api-diff` ignores a local `go.work` when it exports the old API.
+- `make api-diff` ignores a local `go.work`.
 - `scripts/release.sh` checks the exact tag on origin, and the Release workflow does
   not create a tag that is missing.
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
