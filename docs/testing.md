@@ -12,7 +12,7 @@ A test's level is set by what it depends on, never by its runner or its size.
 | --- | --- | --- | --- |
 | Unit | Nothing: no mocks, no I/O, no clock, no env, no disk | A function's logic | Party and credentials rules, token rotation rules, config line parsing, pagination header building |
 | Functional | Hand-written fakes, `httptest`, temp files, `testdata` files | A feature through its interface, collaborators replaced | Command and query handlers against fake ports; gateway routing against `httptest` modules; the outgoing client against an `httptest` party |
-| Integration | Real PostgreSQL 19 in Testcontainers, started by `testdb` | Our code with the real database | Repository adapters; Core API routes on a real database through `httptest` |
+| Integration | Real PostgreSQL 16 in Testcontainers, started by `testdb` | Our code with the real database | Repository adapters; Core API routes on a real database through `httptest` |
 | End-to-end | The whole running system | A roaming journey between two parties | A CPO engine and an eMSP engine (gateway, core, modules, database) that run the exit gate scenario of a milestone |
 
 Tie-breakers:
@@ -112,7 +112,7 @@ It cannot see a fake written as a plain function; review catches those.
 - `testdb.Pool(t)` from `github.com/evcorehq/testkit/testdb` returns a
   `*sql.DB` on a fresh database cloned from a migrated template, dropped in
   `t.Cleanup`. Tests never see each other's rows.
-- `testdb` starts PostgreSQL 19 with `testcontainers-go`: one container per
+- `testdb` starts PostgreSQL 16 with `testcontainers-go`: one container per
   package. The image version comes from one place: the `Image` constant in
   `testkit/testdb`.
 - Migrations live in one embedded directory, so the program and `testdb`
