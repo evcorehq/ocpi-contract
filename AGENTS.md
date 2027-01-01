@@ -53,7 +53,7 @@ reading the spec.
   [golines](https://github.com/segmentio/golines) and
   [ripgrep](https://github.com/BurntSushi/ripgrep) (`rg`).
 - For `make test-integration` and `make test-coverage`: Docker. The
-  integration tests start PostgreSQL 19 with Testcontainers
+  integration tests start PostgreSQL 16 with Testcontainers
   (docs/testing.md section 5).
 
 `make api-diff`, `make release-check`, `make test-coverage` and
@@ -70,7 +70,7 @@ The `Makefile` is the same in every Go repository of the OCPI engine.
 | `make check` | Lint, unit, functional, integration and script tests, and build: what CI checks |
 | `make test-unit` | Unit tests only (`*_test.go`, `-tags=unit`) |
 | `make test-functional` | Functional tests only (`*_functional_test.go`, `-tags=functional`) |
-| `make test-integration` | Integration tests only (`*_integration_test.go`, `-tags=integration`), on PostgreSQL 19 in Docker |
+| `make test-integration` | Integration tests only (`*_integration_test.go`, `-tags=integration`), on PostgreSQL 16 in Docker |
 | `make test-e2e` | End-to-end tests only (`*_e2e_test.go`, `-tags=e2e`), two engines in Docker |
 | `make test-race` | Unit, functional and integration tests with the race detector |
 | `make test-coverage` | Unit, functional and integration tests under `-race`, each package held to its floor (90%, `cmd/*` 50%) |
